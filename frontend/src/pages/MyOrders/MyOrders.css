@@ -1,5 +1,11 @@
+
 .my-orders {
-    margin: 50px 0px;
+    margin: 50px 0;
+    width: 100%;
+}
+
+.my-orders h2 {
+    margin-bottom: 25px;
 }
 
 .my-orders .container {
@@ -11,39 +17,55 @@
 
 .my-orders-order {
     display: grid;
-    grid-template-columns: 0.5fr 2fr 1fr 1fr 2fr 1fr;
+    grid-template-columns: 60px minmax(200px, 2fr) 1fr 1fr 1.5fr 120px;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
     font-size: 14px;
-    padding: 10px 20px;
+    padding: 15px 20px;
     color: #454545;
     border: 1px solid tomato;
+    border-radius: 4px;
+    min-width: 0;
 }
-.my-orders-order img{
+
+.my-orders-order img {
     width: 50px;
+    height: 50px;
+    object-fit: contain;
 }
-.my-orders-order p span{
+
+.my-orders-order p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.my-orders-order p span {
     color: tomato;
+    margin-right: 5px;
 }
-.my-orders-order p b{
-    font-size:500 ;
+
+.my-orders-order p b {
+    font-weight: 600;
     color: #454545;
 }
-.my-orders-order button{
-     border: none;
-     padding: 12px 0px;
-     border-radius:  4px;
-     background-color: #ffe1e1;
-     cursor: pointer;
-     color: #454545;
+
+.my-orders-order button {
+    border: none;
+    padding: 12px 10px;
+    border-radius: 4px;
+    background-color: #ffe1e1;
+    cursor: pointer;
+    color: #454545;
 }
-@media (max-width:900px) {
-    .my-orders-order{
-        grid-template-columns: 1fr 2fr 1fr;
-        row-gap: 5px;
+
+@media (max-width: 900px) {
+    .my-orders-order {
+        grid-template-columns: 50px 1fr 1fr;
+        gap: 12px;
         font-size: 12px;
     }
-    .my-orders-order button{
+
+    .my-orders-order button {
         font-size: 10px;
     }
 }
