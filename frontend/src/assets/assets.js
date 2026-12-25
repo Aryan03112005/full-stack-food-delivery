@@ -384,4 +384,4 @@ export const food_list = [
     }
 ]
 
-export const url = 'https://full-stack-food-delivery-jozw.onrender.com'
+export const url = 'https://full-stack-food-delivery-jozv.onrender.com'
