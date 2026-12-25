@@ -1,24 +1,34 @@
+
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
+
 import foodRouter from "./routes/foodRoute.js";
 import userRouter from "./routes/userRoute.js";
 import cartRouter from "./routes/cartRoute.js";
 import orderRouter from "./routes/orderRoute.js";
 
-// app config
 const app = express();
-const port = 4000;
+const port = process.env.PORT || 4000;
 
-// middleware
+// Middleware
+const allowedOrigins = [
+    "https://full-stack-food-delivery-vercel.vercel.app",
+    "http://localhost:5173"
+];
+
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
+
 app.use(express.json());
-app.use(cors());
 
-// db connection
+// Database connection
 connectDB();
 
-// api endpoints
+// API endpoints
 app.use("/api/food", foodRouter);
 app.use("/images", express.static("uploads"));
 app.use("/api/user", userRouter);
@@ -29,7 +39,7 @@ app.get("/", (req, res) => {
     res.send("API working");
 });
 
-// run express server
+// Start server
 app.listen(port, () => {
-    console.log(`server started on http://localhost:${port}`);
+    console.log(`Server started on port ${port}`);
 });
