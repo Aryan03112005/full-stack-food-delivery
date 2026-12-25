@@ -1,5 +1,11 @@
 # Full Stack Food Delivery Application
 
+## 🚀 Live Demo
+
+**Live Website:** https://full-stack-food-delivery-vercel.vercel.app/
+
+> Note: Stripe payments are currently integrated in test mode. Use test card details for checkout.
+
 A full-stack food delivery web application built using the MERN stack. It provides a customer-facing website for browsing food, managing carts, placing orders and making payments, along with an admin panel for managing food items and orders.
 
 ## Screenshots
